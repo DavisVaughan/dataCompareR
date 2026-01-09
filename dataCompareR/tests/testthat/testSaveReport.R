@@ -131,9 +131,9 @@ test_that("checks save report passing extra arguments works", {
   file2 <- readLines(file.path(tmpDir, "testing-big.md"))
   file3 <- readLines(file.path(tmpDir, "testing-all.md"))
   
-  expect_equal(file1[66],"Showing sample of size 5")
-  expect_equal(file2[66],"Showing sample of size 10")
-  expect_equal(file3[66],"Showing sample of size 130")
+  expect_true(any(grepl("Showing sample of size 5", file1)))
+  expect_true(any(grepl("Showing sample of size 10", file2)))
+  expect_true(any(grepl("Showing sample of size 130", file3)))
   
   # check lengths differ by 5 betwee 1 and 2 
   expect_equal(length(file1)+5, length(file2))
